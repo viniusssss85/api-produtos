@@ -1,6 +1,6 @@
 import sqlite3
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
 
@@ -57,10 +57,29 @@ def inicio():
 
 
 @app.get("/produtos")
-def listar_produtos():
+def listar_produtos(
+    nome: str | None = None,
+    preco_max: float | None = Query(default=None, ge=0),
+):
+    condicoes = []
+    parametros = []
+
+    if nome is not None:
+        condicoes.append("nome LIKE ?")
+        parametros.append(f"%{nome}%")
+
+    if preco_max is not None:
+        condicoes.append("preco <= ?")
+        parametros.append(preco_max)
+
+    sql = "SELECT id, nome, preco, estoque FROM produtos"
+    if condicoes:
+        sql += " WHERE " + " AND ".join(condicoes)
+    sql += " ORDER BY id"
+
     conexao = conectar()
     cursor = conexao.cursor()
-    cursor.execute("SELECT id, nome, preco, estoque FROM produtos ORDER BY id")
+    cursor.execute(sql, parametros)
     linhas = cursor.fetchall()
     conexao.close()
     return [dict(linha) for linha in linhas]

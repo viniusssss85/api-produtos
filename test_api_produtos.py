@@ -18,6 +18,22 @@ def test_listar_produtos():
     assert isinstance(resposta.json(), list)
 
 
+def test_buscar_produtos_por_nome():
+    resposta = cliente.get("/produtos", params={"nome": "tec"})
+    assert resposta.status_code == 200
+    produtos = resposta.json()
+    assert len(produtos) == 1
+    assert produtos[0]["nome"] == "Teclado"
+
+
+def test_filtrar_produtos_por_preco_maximo():
+    resposta = cliente.get("/produtos", params={"preco_max": 100})
+    assert resposta.status_code == 200
+    produtos = resposta.json()
+    assert len(produtos) == 1
+    assert produtos[0]["nome"] == "Mouse"
+
+
 def test_fluxo_completo_do_produto():
     # Criar
     resposta = cliente.post(
