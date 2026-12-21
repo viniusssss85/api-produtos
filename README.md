@@ -14,10 +14,30 @@ e filtro por preço máximo.
 
 ## Como rodar
 
-Instale as dependências:
+Crie o ambiente virtual do projeto:
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+```
+
+Ative o ambiente virtual.
+
+No Windows, no PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+No Linux ou macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+Com o ambiente ativo, instale as dependências:
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
 Ligue o servidor:
@@ -37,14 +57,14 @@ e já vem com dois produtos cadastrados: Teclado e Mouse.
 
 ## Rotas
 
-| Método | Rota                  | O que faz                                  |
-| ------ | --------------------- | ------------------------------------------ |
-| GET    | `/`                   | Confirma que a API está no ar              |
-| GET    | `/produtos`           | Lista produtos, com filtros opcionais      |
-| GET    | `/produtos/{id}`      | Busca um produto pelo id                   |
-| POST   | `/produtos`           | Cadastra um produto novo                   |
-| PUT    | `/produtos/{id}`      | Atualiza um produto existente              |
-| DELETE | `/produtos/{id}`      | Exclui um produto                          |
+| Método | Rota | O que faz |
+| --- | --- | --- |
+| GET | `/` | Confirma que a API está no ar |
+| GET | `/produtos` | Lista produtos, com filtros opcionais |
+| GET | `/produtos/{id}` | Busca um produto pelo id |
+| POST | `/produtos` | Cadastra um produto novo |
+| PUT | `/produtos/{id}` | Atualiza um produto existente |
+| DELETE | `/produtos/{id}` | Exclui um produto |
 
 ## Busca e filtros
 
