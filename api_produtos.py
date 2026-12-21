@@ -1,8 +1,13 @@
+import os
 import sqlite3
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
+load_dotenv()
+
+BANCO_DADOS = os.getenv("BANCO_DADOS", "loja.db")
 
 app = FastAPI(
     title="API de Produtos",
@@ -17,7 +22,7 @@ class ProdutoNovo(BaseModel):
 
 
 def conectar():
-    conexao = sqlite3.connect("loja.db")
+    conexao = sqlite3.connect(BANCO_DADOS)
     conexao.row_factory = sqlite3.Row
     return conexao
 
@@ -26,23 +31,22 @@ def criar_tabela():
     conexao = conectar()
     cursor = conexao.cursor()
     cursor.execute("""
-    CREATE TABLE IF NOT EXISTS produtos (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nome TEXT NOT NULL,
-        preco REAL NOT NULL,
-        estoque INTEGER NOT NULL
-    )
+        CREATE TABLE IF NOT EXISTS produtos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            preco REAL NOT NULL,
+            estoque INTEGER NOT NULL
+        )
     """)
     cursor.execute("SELECT COUNT(*) FROM produtos")
     quantidade = cursor.fetchone()[0]
     if quantidade == 0:
-        cursor.execute(
+        cursor.executemany(
             "INSERT INTO produtos (nome, preco, estoque) VALUES (?, ?, ?)",
-            ("Teclado", 150.0, 12),
-        )
-        cursor.execute(
-            "INSERT INTO produtos (nome, preco, estoque) VALUES (?, ?, ?)",
-            ("Mouse", 80.0, 5),
+            [
+                ("Teclado", 150.0, 12),
+                ("Mouse", 80.0, 5),
+            ],
         )
     conexao.commit()
     conexao.close()

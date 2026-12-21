@@ -55,6 +55,21 @@ http://127.0.0.1:8000/docs
 Na primeira execução, o banco de dados `loja.db` é criado automaticamente
 e já vem com dois produtos cadastrados: Teclado e Mouse.
 
+## Configuração
+
+O nome do arquivo do banco de dados vem da variável de ambiente
+`BANCO_DADOS`. Sem nenhuma configuração, o valor padrão é `loja.db`.
+
+Para usar outro banco, copie o arquivo `.env.example` para `.env` e ajuste
+o valor:
+
+```
+BANCO_DADOS=loja.db
+```
+
+O arquivo `.env` fica apenas na sua máquina e não vai para o GitHub.
+O `.env.example` mostra quais variáveis o projeto aceita.
+
 ## Rotas
 
 | Método | Rota | O que faz |
