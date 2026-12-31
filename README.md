@@ -1,3 +1,9 @@
+# Product API (English summary)
+
+REST API for product management built with Python, FastAPI and SQLite. Full CRUD (create, list, get, update, delete), search by name substring, max-price filter, and 7 automated tests with pytest. Run with `python -m uvicorn api_produtos:app --reload` and open http://127.0.0.1:8000/docs for interactive documentation. Full documentation in Portuguese below.
+
+---
+
 # API de Produtos
 
 API REST de cadastro de produtos, construída com Python, FastAPI e SQLite.
